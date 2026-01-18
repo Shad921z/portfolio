@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Shad Khan | Bioinformatics Portfolio</title>
+    <meta name="description"
+        content="Get in touch with Shad Khan for bioinformatics projects, collaborations, or inquiries.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            margin-top: 80px;
+        }
+
+        .contact-content {
+            padding: var(--spacing-2xl) var(--spacing-md);
+            background: var(--bg-primary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-container,
+        .info-container {
+            background: var(--bg-card);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-primary);
+        }
+
+        .form-container h2,
+        .info-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .form-textarea {
+                min-height: 90px;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body.dark-theme .form-input,
+        body.dark-theme .form-textarea {
+            background: var(--dark-bg-secondary);
+            border-color: var(--dark-border-primary);
+            color: var(--dark-text-primary);
+        }
+
+        body.dark-theme .form-container,
+        body.dark-theme .info-container {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border-primary);
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+
+            .form-container,
+            .info-container {
+                padding: var(--spacing-md);
+            }
+
+            .form-container h2,
+            .info-container h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">SK</a>
+            </div>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
+                <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+                <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="contact.html" class="nav-link active" role="menuitem"
+                        aria-current="page">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="navMenu" type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Contact Hero -->
+        <section class="contact-hero">
+            <div class="container">
+                <h1 class="section-title">Get In Touch</h1>
+                <p class="hero-greeting">Let's collaborate on your next bioinformatics project</p>
+            </div>
+        </section>
+
+        <!-- Contact Content -->
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="form-container">
+                        <h2>Send a Message</h2>
+                        <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit"
+                            method="POST">
+                            <input type="hidden" name="access_key" value="fecbba78-a530-4605-ae3e-7f9e6b591827">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" id="name" name="name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-textarea" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="info-container">
+                        <h2>Contact Information</h2>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>Email</h3>
+                                <p>shadkhan921z@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>LinkedIn</h3>
+                                <p>linkedin.com/in/shadkhan921z</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h3>GitHub</h3>
+                                <p>github.com/shad921z</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Shad Khan</h3>
+                    <p>Life Sciences Student & Bioinformatics Developer</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:shad.khan@example.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Shad Khan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+    </button>
+
+    <!-- Email Display -->
+    <a href="mailto:shad.khan@example.com" class="email-display" aria-label="Email">
+        shad.khan@example.com
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Enhanced Contact form handling
+        document.addEventListener('DOMContentLoaded', function () {
+            const contactForm = document.getElementById('contactForm');
+            if (!contactForm) return;
+
+            // Create status message element
+            const statusDiv = document.createElement('div');
+            statusDiv.className = 'form-status';
+            statusDiv.style.cssText = 'margin-top: 1rem; padding: 1rem; border-radius: 0.75rem; display: none; font-weight: 500;';
+            contactForm.appendChild(statusDiv);
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Validation
+                if (!name || !email || !subject || !message) {
+                    showStatus('Please fill in all fields.', 'error');
+                    return;
+                }
+
+                if (name.length < 2) {
+                    showStatus('Name must be at least 2 characters.', 'error');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showStatus('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                if (message.length < 10) {
+                    showStatus('Message must be at least 10 characters.', 'error');
+                    return;
+                }
+
+                // Show sending state
+                statusDiv.textContent = 'Sending...';
+                statusDiv.style.display = 'block';
+                statusDiv.style.background = 'rgba(90, 138, 138, 0.1)';
+                statusDiv.style.color = 'var(--text-primary)';
+                statusDiv.style.border = 'none';
+
+                // Submit to Web3Forms via Fetch
+                const formData = new FormData(contactForm);
+                const object = Object.fromEntries(formData);
+                const json = JSON.stringify(object);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                    .then(async (response) => {
+                        let json = await response.json();
+                        if (response.status == 200) {
+                            showStatus('Thank you for your message! I will get back to you soon.', 'success');
+                            contactForm.reset();
+                        } else {
+                            console.log(response);
+                            showStatus(json.message || 'Something went wrong.', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error);
+                        showStatus('Something went wrong. Please try again later.', 'error');
+                    });
+            });
+
+            function showStatus(message, type) {
+                statusDiv.textContent = message;
+                statusDiv.style.display = 'block';
+
+                if (type === 'success') {
+                    statusDiv.style.background = 'rgba(90, 138, 138, 0.1)';
+                    statusDiv.style.color = 'var(--accent-primary)';
+                    statusDiv.style.border = '2px solid var(--accent-primary)';
+                } else {
+                    statusDiv.style.background = 'rgba(139, 106, 106, 0.1)';
+                    statusDiv.style.color = '#8b6a6a';
+                    statusDiv.style.border = '2px solid #8b6a6a';
+                }
+
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 5000);
+            }
+
+            // Dark theme status styles
+            if (document.body.classList.contains('dark-theme')) {
+                const style = document.createElement('style');
+                style.textContent = `
+                    body.dark-theme .form-status {
+                        background: rgba(128, 154, 154, 0.15) !important;
+                        color: var(--dark-text-accent) !important;
+                        border-color: var(--dark-text-accent) !important;
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+
+</html>
