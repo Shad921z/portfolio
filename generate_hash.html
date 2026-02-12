@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Hash Generator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 50px;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #hash-result {
+            background: #f0f0f0;
+            padding: 20px;
+            margin-top: 20px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Generate Secure Hash</h1>
+    <p>Enter a new password below to get its SHA-256 hash for your admin panel.</p>
+    <input type="text" id="password" placeholder="Enter new password">
+    <button onclick="generateHash()">Generate Hash</button>
+
+    <div id="hash-result">Hash will appear here...</div>
+
+    <script>
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function generateHash() {
+            const pass = document.getElementById('password').value;
+            if (!pass) return;
+            const hash = await sha256(pass);
+            document.getElementById('hash-result').innerText = hash;
+        }
+    </script>
+</body>
+
+</html>

@@ -39,6 +39,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="blog.css">
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -76,6 +77,7 @@
                         aria-current="page">Home</a></li>
                 <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
                 <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
                 <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
@@ -126,6 +128,20 @@
                         <span class="stat-number">1</span>
                         <span class="stat-label">Years</span>
                     </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Latest Blog Posts -->
+        <section class="latest-blogs">
+            <div class="container">
+                <h2 class="section-title">Latest insights</h2>
+                <div class="blog-grid" id="latest-blog-grid">
+                    <!-- Blog posts will be loaded here via JavaScript -->
+                </div>
+                <div class="view-all">
+                    <a href="blog.html" class="btn btn-outline">Read All Articles</a>
                 </div>
             </div>
         </section>
@@ -250,6 +266,7 @@
         shadkhan921z@gmail.com
     </a>
 
+    <script src="js/blog-data.js"></script>
     <script src="script.js"></script>
 </body>
 
