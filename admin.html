@@ -52,7 +52,7 @@
 
         .code-preview-textarea {
             width: 100%;
-            height: 320px;
+            height: 300px;
             font-family: var(--font-mono);
             font-size: 0.8rem;
             background: var(--bg-secondary);
@@ -86,7 +86,7 @@
     <!-- Main Container Gate -->
     <main id="adminRoot">
 
-        <!-- AUTHENTICATION GATE (STATIC DOM ONLY CONTAINS THIS BOX) -->
+        <!-- AUTHENTICATION GATE (STATIC DOM CONTAINS ONLY THIS LOGIN BOX) -->
         <div class="admin-login-wrapper" id="authGate">
             <div class="admin-login-box">
                 <div class="security-badge">
@@ -101,14 +101,9 @@
                 <!-- Passcode Entry Form -->
                 <form id="authForm">
                     <div class="form-group" style="text-align: left;">
-                        <label id="passLabel" for="inputPasscode">Master Passcode</label>
+                        <label for="inputPasscode">Master Passcode</label>
                         <input type="password" id="inputPasscode" placeholder="Enter master passcode..." required
                             autocomplete="current-password">
-                    </div>
-
-                    <div id="setupConfirmGroup" class="form-group" style="text-align: left; display: none;">
-                        <label for="confirmPasscode">Confirm Passcode</label>
-                        <input type="password" id="confirmPasscode" placeholder="Re-enter passcode...">
                     </div>
 
                     <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width: 100%;">
@@ -120,7 +115,7 @@
             </div>
         </div>
 
-        <!-- DYNAMIC CONTENT CONTAINER (ONLY INJECTED VIA JS AFTER CRYPTOGRAPHIC VERIFICATION) -->
+        <!-- DYNAMIC CONTENT CONTAINER (INJECTED DYNAMICALLY ONLY AFTER CRYPTOGRAPHIC HASH MATCH) -->
         <div id="adminPortalContainer" style="display: none;"></div>
 
     </main>
@@ -135,11 +130,15 @@
     <!-- SECURE CRYPTOGRAPHIC CONTROLLER -->
     <script>
         (function () {
+            // SHA-256 Hash of default passcode ("admin123") with cryptographic salt.
+            // When pushing to GitHub, any user accessing admin.html will be prompted for this passcode.
+            const DEFAULT_MASTER_HASH = "c29e249fe7d893fdbfec1223cbcf25bc51ee09071a169f72b2f7d2a3da985f1b";
             const SALT = '_shad_portfolio_crypto_salt_2026';
             const HASH_KEY = 'shad_admin_master_hash';
             const SESSION_KEY = 'shad_admin_session_token';
 
             // SHA-256 Helper function using Web Crypto API
+
             async function sha256(str) {
                 const encoder = new TextEncoder();
                 const data = encoder.encode(str + SALT);
@@ -149,30 +148,14 @@
             }
 
             document.addEventListener('DOMContentLoaded', async function () {
-                const storedHash = localStorage.getItem(HASH_KEY);
-                const authGate = document.getElementById('authGate');
+                const targetHash = localStorage.getItem(HASH_KEY) || DEFAULT_MASTER_HASH;
                 const authForm = document.getElementById('authForm');
-                const authTitle = document.getElementById('authTitle');
-                const authSubtitle = document.getElementById('authSubtitle');
-                const setupConfirmGroup = document.getElementById('setupConfirmGroup');
-                const authSubmitBtn = document.getElementById('authSubmitBtn');
                 const authMsg = document.getElementById('authMsg');
                 const inputPasscode = document.getElementById('inputPasscode');
-                const confirmPasscode = document.getElementById('confirmPasscode');
-
-                // Initial Check: If no master passcode hash is set yet, enter Setup Mode
-                let isSetupMode = !storedHash;
-
-                if (isSetupMode) {
-                    authTitle.textContent = 'Set Admin Passcode';
-                    authSubtitle.textContent = 'Create a secure Master Passcode to protect your Admin Portal.';
-                    setupConfirmGroup.style.display = 'block';
-                    authSubmitBtn.innerHTML = '<i class="fas fa-key"></i> Create Master Passcode';
-                }
 
                 // Check for active Session Token
                 const activeSession = sessionStorage.getItem(SESSION_KEY);
-                if (activeSession && storedHash && activeSession === storedHash) {
+                if (activeSession && activeSession === targetHash) {
                     unlockAdminDashboard();
                     return;
                 }
@@ -181,40 +164,21 @@
                 authForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
                     authMsg.textContent = '';
-                    authMsg.style.color = 'var(--text-primary)';
 
                     const pass = inputPasscode.value;
-                    if (!pass || pass.length < 6) {
-                        authMsg.style.color = '#ef4444';
-                        authMsg.textContent = 'Passcode must be at least 6 characters.';
-                        return;
-                    }
+                    if (!pass) return;
 
-                    if (isSetupMode) {
-                        const confirm = confirmPasscode.value;
-                        if (pass !== confirm) {
-                            authMsg.style.color = '#ef4444';
-                            authMsg.textContent = 'Passcodes do not match.';
-                            return;
-                        }
-                        // Hash and Save
-                        const hashed = await sha256(pass);
-                        localStorage.setItem(HASH_KEY, hashed);
-                        sessionStorage.setItem(SESSION_KEY, hashed);
+                    const inputHash = await sha256(pass);
+                    const currentTargetHash = localStorage.getItem(HASH_KEY) || DEFAULT_MASTER_HASH;
+
+                    if (inputHash === currentTargetHash) {
+                        sessionStorage.setItem(SESSION_KEY, inputHash);
                         unlockAdminDashboard();
-                        showToast('🔒 Master Passcode created & secured!');
+                        showToast('🔓 Access Granted.');
                     } else {
-                        // Verify Passcode Hash
-                        const inputHash = await sha256(pass);
-                        if (inputHash === storedHash) {
-                            sessionStorage.setItem(SESSION_KEY, inputHash);
-                            unlockAdminDashboard();
-                            showToast('🔓 Access Granted.');
-                        } else {
-                            authMsg.style.color = '#ef4444';
-                            authMsg.textContent = 'Invalid Master Passcode.';
-                            inputPasscode.value = '';
-                        }
+                        authMsg.style.color = '#ef4444';
+                        authMsg.textContent = 'Invalid Master Passcode.';
+                        inputPasscode.value = '';
                     }
                 });
             });
@@ -276,7 +240,7 @@
                                         <i class="fas fa-certificate"></i> Certificates (<span id="countCerts">0</span>)
                                     </button>
                                     <button class="admin-tab" data-tab="tab-security">
-                                        <i class="fas fa-key"></i> Passcode Security
+                                        <i class="fas fa-key"></i> Passcode & GitHub Security
                                     </button>
                                 </div>
 
@@ -352,21 +316,32 @@
 
                                 <!-- SECURITY TAB -->
                                 <div class="admin-tab-content" id="tab-security">
-                                    <h3>Passcode Security Settings</h3>
+                                    <h3>Passcode & GitHub Security Settings</h3>
                                     <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">
-                                        Change your Master Admin Passcode. The password will be re-hashed using SHA-256.
+                                        Change your Master Admin Passcode. To make your new passcode permanent when pushed to GitHub, copy the generated hash code below into <code>DEFAULT_MASTER_HASH</code> in <code>admin.html</code>!
                                     </p>
-                                    <form id="changePassForm" style="max-width: 400px;">
+                                    <form id="changePassForm" style="max-width: 480px;">
                                         <div class="form-group">
                                             <label>New Master Passcode</label>
-                                            <input type="password" id="newPasscodeInput" required minlength="6">
+                                            <input type="password" id="newPasscodeInput" placeholder="Enter new passcode..." required minlength="6">
                                         </div>
                                         <div class="form-group">
                                             <label>Confirm New Passcode</label>
-                                            <input type="password" id="confirmNewPasscodeInput" required minlength="6">
+                                            <input type="password" id="confirmNewPasscodeInput" placeholder="Confirm new passcode..." required minlength="6">
                                         </div>
-                                        <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Update Passcode</button>
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Update Master Passcode</button>
                                     </form>
+
+                                    <div id="newHashBox" style="margin-top: 24px; display: none;">
+                                        <label style="font-weight: 600; font-size: 0.88rem;">Your New Master Hash (for GitHub deployment):</label>
+                                        <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                            <input type="text" id="newHashOutput" readonly style="font-family: var(--font-mono); font-size: 0.8rem;">
+                                            <button class="btn btn-secondary" id="copyHashBtn"><i class="fas fa-copy"></i> Copy Hash</button>
+                                        </div>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
+                                            Paste this hash line into line 139 of <code>admin.html</code> before pushing to GitHub!
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -497,9 +472,17 @@
                     const hashed = await sha256(p1);
                     localStorage.setItem(HASH_KEY, hashed);
                     sessionStorage.setItem(SESSION_KEY, hashed);
-                    showToast('🔑 Master Passcode updated successfully!');
-                    document.getElementById('newPasscodeInput').value = '';
-                    document.getElementById('confirmNewPasscodeInput').value = '';
+
+                    document.getElementById('newHashBox').style.display = 'block';
+                    document.getElementById('newHashOutput').value = `const DEFAULT_MASTER_HASH = "${hashed}";`;
+                    showToast('🔑 Master Passcode updated!');
+                });
+
+                document.getElementById('copyHashBtn')?.addEventListener('click', () => {
+                    const txt = document.getElementById('newHashOutput');
+                    txt.select();
+                    document.execCommand('copy');
+                    showToast('✅ Hash copied to clipboard!');
                 });
 
                 // Modal Close handlers
