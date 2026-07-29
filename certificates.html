@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates & Credentials — Shad Khan</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Browse verified certificates and credentials earned by Shad Khan in Bioinformatics, Computational Biology, and Data Science.">
+    <meta name="author" content="Shad Khan">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0d9488">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" aria-label="Shad Khan Portfolio">
+                    SK <span class="logo-badge">BIO</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
+                <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+                <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="certificates.html" class="nav-link active" role="menuitem" aria-current="page">Certificates</a></li>
+                <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
+                <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu" type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="about-hero">
+            <div class="container">
+                <h1 class="section-title">Certifications & Credentials</h1>
+                <p class="hero-greeting">Verified qualifications in Bioinformatics, Data Science, & Laboratory Sciences</p>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section class="certificates-section">
+            <div class="container">
+
+                <!-- Filter & Search Controls -->
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="certSearchInput" placeholder="Search certificates or skills...">
+                    </div>
+                    <div class="filter-pills" id="certFilterPills">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Bioinformatics">Bioinformatics</button>
+                        <button class="filter-btn" data-filter="Data Science">Data Science</button>
+                        <button class="filter-btn" data-filter="Laboratory">Laboratory</button>
+                    </div>
+                </div>
+
+                <!-- Certificates Grid -->
+                <div class="certificates-grid" id="certificates-grid">
+                    <!-- Loaded dynamically via script.js -->
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Shad Khan</h3>
+                    <p>Life Sciences Student & Computational Biology Developer</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:shadkhan921z@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shad Khan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+    </button>
+
+    <!-- Floating Email Link -->
+    <a href="mailto:shadkhan921z@gmail.com" class="email-display" aria-label="Email">
+        shadkhan921z@gmail.com
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/portfolio-data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

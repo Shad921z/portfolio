@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shad Khan - Computational Biology Portfolio | Life Sciences Student & Developer</title>
+    <title>Shad Khan — Computational Biology & Life Sciences Portfolio</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -16,30 +16,28 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shadkhan.bio/">
-    <meta property="og:title" content="Shad Khan - Computational Biology Portfolio">
+    <meta property="og:title" content="Shad Khan — Computational Biology Portfolio">
     <meta property="og:description"
         content="Life Sciences Student & Developer specializing in computational biology, genomics, and data analysis">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://X.COM/shadkhan921Z">
-    <meta property="twitter:title" content="Shad Khan - Computational Biology Portfolio">
+    <meta property="twitter:title" content="Shad Khan — Computational Biology Portfolio">
     <meta property="twitter:description"
         content="Life Sciences Student & Developer specializing in computational biology and data analysis">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#5a8a8a">
+    <meta name="theme-color" content="#0d9488">
 
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="blog.css">
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -63,25 +61,29 @@
 </head>
 
 <body>
-    <!-- Skip to main content -->
+
+    <!-- Skip link for accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Navigation -->
+    <!-- =========================================================================
+         NAVIGATION BAR
+         ========================================================================= -->
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">SK</a>
+                <a href="index.html" aria-label="Shad Khan Portfolio">
+                    SK <span class="logo-badge">BIO</span>
+                </a>
             </div>
             <ul class="nav-menu" id="navMenu" role="menubar">
-                <li role="none"><a href="index.html" class="nav-link active" role="menuitem"
-                        aria-current="page">Home</a></li>
+                <li role="none"><a href="index.html" class="nav-link active" role="menuitem" aria-current="page">Home</a></li>
                 <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
                 <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="certificates.html" class="nav-link" role="menuitem">Certificates</a></li>
                 <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
                 <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
-                aria-controls="navMenu" type="button">
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu" type="button">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -89,159 +91,273 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- =========================================================================
+         MAIN CONTENT AREA
+         ========================================================================= -->
     <main id="main-content">
-        <!-- Hero Section -->
+
+        <!-- ---------------------------------------------------------------------
+             1. HERO SECTION (EDIT PROFILE & HERO TEXT HERE)
+             --------------------------------------------------------------------- -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-container">
                 <div class="hero-content">
-                    <div class="profile-image">
-                        <img src="img/1v.jpg" alt="Shad Khan - Professional headshot" class="profile-img">
+
+                    <!-- Status Indicator Badge -->
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>Open for Computational Biology & Research Collaborations</span>
                     </div>
+
+                    <!-- Profile Avatar -->
+                    <div class="profile-image">
+                        <img src="img/1v.jpg" alt="Shad Khan headshot" class="profile-img">
+                    </div>
+
+                    <!-- Hero Header & Titles -->
                     <h1 id="hero-title" class="hero-name">Shad Khan</h1>
-                    <p class="hero-greeting">Life Sciences Student & Bioinformatics Developer</p>
+                    <p class="hero-greeting">Life Sciences Student & Computational Biology Developer</p>
+                    
+                    <!-- Bio Description -->
+                    <p class="hero-bio">
+                        Bridging biological sciences with modern computational tools. Specializing in genomic data analysis, protein structure workflows, and laboratory automation software.
+                    </p>
+
+                    <!-- Focus Skill Tags -->
+                    <div class="hero-tags">
+                        <span class="tag-pill">Bioinformatics</span>
+                        <span class="tag-pill">Genomics</span>
+                        <span class="tag-pill">Python</span>
+                        <span class="tag-pill">Data Analysis</span>
+                    </div>
+
+                    <!-- Action Buttons (WITH CV OPTION) -->
                     <div class="hero-buttons" role="group" aria-label="Primary actions">
-                        <a href="projects.html" class="btn btn-primary">View Projects</a>
+                        <a href="projects.html" class="btn btn-primary">
+                            <span>View Projects</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <button type="button" id="cvBtn" class="btn btn-outline">
+                            <i class="fas fa-file-arrow-down"></i>
+                            <span>Curriculum Vitae (CV)</span>
+                        </button>
                         <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
                     </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- Quick Introduction -->
+
+        <!-- ---------------------------------------------------------------------
+             2. QUICK STATS (EDIT NUMBERS & STATS HERE)
+             --------------------------------------------------------------------- -->
         <section class="quick-intro">
             <div class="container">
-                <p class="intro-text">
-                    Bridging the gap between biological sciences and computational applications.
-                    Specializing in genomic data analysis, laboratory automation, and bioinformatics tool development.
-                </p>
                 <div class="quick-stats">
+                    
+                    <!-- Stat Item 1 -->
                     <div class="stat">
                         <span class="stat-number">2+</span>
-                        <span class="stat-label">Projects</span>
+                        <span class="stat-label">Active Projects</span>
                     </div>
+
+                    <!-- Stat Item 2 -->
                     <div class="stat">
                         <span class="stat-number">0</span>
                         <span class="stat-label">Publications</span>
                     </div>
+
+                    <!-- Stat Item 3 -->
                     <div class="stat">
-                        <span class="stat-number">1</span>
-                        <span class="stat-label">Years</span>
+                        <span class="stat-number">1+</span>
+                        <span class="stat-label">Years Research</span>
                     </div>
+
                 </div>
             </div>
         </section>
 
 
-        <!-- Latest Blog Posts -->
-        <section class="latest-blogs">
-            <div class="container">
-                <h2 class="section-title">Latest insights</h2>
-                <div class="blog-grid" id="latest-blog-grid">
-                    <!-- Blog posts will be loaded here via JavaScript -->
-                </div>
-                <div class="view-all">
-                    <a href="blog.html" class="btn btn-outline">Read All Articles</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Projects -->
+        <!-- ---------------------------------------------------------------------
+             3. FEATURED PROJECTS (LOADED DYNAMICALLY VIA PORTFOLIO STORE)
+             --------------------------------------------------------------------- -->
         <section class="featured-projects">
             <div class="container">
                 <h2 class="section-title">Featured Projects</h2>
-                <div class="featured-grid">
-                    <article class="featured-card">
-                        <div class="featured-image">
-                            <img src="img/glucose_estimator.png" alt="GLUCOSE ESTIMATOR AND ANALYZER" loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">GLUCOSE ESTIMATOR AND ANALYZER</h3>
-                            <p class="featured-description">Python-based tool for estimating and analyzing glucose
-                                levels.
-                            </p>
-                            <a href="projects.html" class="featured-link">Learn More →</a>
-                        </div>
-                    </article>
-
-                    <article class="featured-card">
-                        <div class="featured-image">
-                            <img src="img/protein_database.png" alt="PROTEIN INFO DATABASE" loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">PROTEIN INFO DATABASE</h3>
-                            <p class="featured-description">A comprehensive database of protein information.</p>
-                            <a href="projects.html" class="featured-link">Learn More →</a>
-                        </div>
-                    </article>
+                
+                <div class="featured-grid" id="home-projects-grid">
+                    <!-- Populated dynamically via script.js -->
                 </div>
+
                 <div class="view-all">
                     <a href="projects.html" class="btn btn-outline">View All Projects</a>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Preview -->
+
+        <!-- ---------------------------------------------------------------------
+             4. CORE SKILLS
+             --------------------------------------------------------------------- -->
         <section class="skills-preview">
             <div class="container">
                 <h2 class="section-title">Core Skills</h2>
+                
                 <div class="skills-grid">
+
+                    <!-- Skill Category 1: Programming -->
                     <div class="skill-category">
                         <div class="skill-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <h3>Programming</h3>
+                        <h3>Programming & Backend</h3>
                         <ul class="skill-list">
                             <li>Python</li>
-                            <li>FLASK</li>
-                            <li>SQLITE</li>
+                            <li>Flask</li>
+                            <li>SQLite</li>
                             <li>DBMS</li>
                         </ul>
                     </div>
 
+                    <!-- Skill Category 2: Bioinformatics -->
                     <div class="skill-category">
                         <div class="skill-icon">
                             <i class="fas fa-dna"></i>
                         </div>
-                        <h3>Bioinformatics</h3>
+                        <h3>Bioinformatics & Data</h3>
                         <ul class="skill-list">
-                            <li>EXCEL</li>
-                            <li>MATPLOTLIB</li>
-                            <li>NUMPY</li>
-                            <li>PANDAS</li>
+                            <li>Pandas</li>
+                            <li>NumPy</li>
+                            <li>Matplotlib</li>
+                            <li>Excel</li>
                         </ul>
                     </div>
 
+                    <!-- Skill Category 3: Laboratory -->
                     <div class="skill-category">
                         <div class="skill-icon">
                             <i class="fas fa-flask"></i>
                         </div>
-                        <h3>Laboratory</h3>
+                        <h3>Laboratory & Wet Lab</h3>
                         <ul class="skill-list">
-                            <li>GEL ELECTROPHORESIS</li>
+                            <li>Gel Electrophoresis</li>
                             <li>DNA Extraction</li>
                             <li>Cell Culture</li>
                             <li>PCR</li>
                         </ul>
                     </div>
+
                 </div>
             </div>
         </section>
+
+
+        <!-- ---------------------------------------------------------------------
+             5. CERTIFICATES PREVIEW
+             --------------------------------------------------------------------- -->
+        <section class="certificates-section">
+            <div class="container">
+                <h2 class="section-title">Certifications & Credentials</h2>
+                
+                <div class="certificates-grid" id="home-certificates-grid">
+                    <!-- Populated dynamically via script.js -->
+                </div>
+
+                <div class="view-all" style="margin-top: 30px;">
+                    <a href="certificates.html" class="btn btn-outline">View All Credentials</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ---------------------------------------------------------------------
+             6. LATEST ARTICLES / BLOG (LOADED DYNAMICALLY)
+             --------------------------------------------------------------------- -->
+        <section class="latest-blogs">
+            <div class="container">
+                <h2 class="section-title">Latest Articles</h2>
+                
+                <!-- Dynamic Grid for Blog Articles -->
+                <div class="blog-grid" id="latest-blog-grid">
+                    <!-- Populated via script.js -->
+                </div>
+
+                <div class="view-all">
+                    <a href="blog.html" class="btn btn-outline">Read All Articles</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- Footer -->
+    <!-- =========================================================================
+         CV PREVIEW & DOWNLOAD MODAL
+         ========================================================================= -->
+    <div class="modal-overlay" id="cvModal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeCvModal" aria-label="Close modal">&times;</button>
+            
+            <div class="cv-header">
+                <h2>Shad Khan</h2>
+                <p>Life Sciences Student & Computational Biology Developer</p>
+                <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="assets/cv.pdf" download="Shad_Khan_CV.pdf" class="btn btn-primary" id="directCvDownloadLink">
+                        <i class="fas fa-download"></i> Download PDF
+                    </a>
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print CV
+                    </button>
+                </div>
+            </div>
+
+            <div class="cv-block">
+                <h3>Executive Summary</h3>
+                <p id="cvSummaryText">
+                    Life Sciences student at Jamia Millia Islamia with a background in bioinformatics, genomic data analysis, and laboratory automation. Experienced in building computational pipelines using Python, SQL, and data science libraries.
+                </p>
+            </div>
+
+            <div class="cv-block">
+                <h3>Education</h3>
+                <p><strong>BSc in Life Sciences with Computer Application</strong> — Jamia Millia Islamia (2024 – Present)</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Specializing in Bioinformatics, Molecular Biology, Genetics, and Computational Data Structures.</p>
+            </div>
+
+            <div class="cv-block">
+                <h3>Technical & Laboratory Skills</h3>
+                <ul>
+                    <li><strong>Computational Tools:</strong> Python, Flask, SQLite, Pandas, NumPy, Matplotlib, Biopython.</li>
+                    <li><strong>Bioinformatics:</strong> DNA sequence alignment, protein structure modeling, genomic variant analysis.</li>
+                    <li><strong>Wet Lab:</strong> Gel Electrophoresis, DNA Extraction, PCR, Cell Culture protocols.</li>
+                </ul>
+            </div>
+
+            <div class="cv-block">
+                <h3>Featured Projects</h3>
+                <ul>
+                    <li><strong>Glucose Estimator & Analyzer:</strong> Python software for experimental concentration curves.</li>
+                    <li><strong>Protein Info Database:</strong> Queryable relational database for structural protein metrics.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         FOOTER
+         ========================================================================= -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-info">
                     <h3>Shad Khan</h3>
-                    <p>Life Sciences Student & Bioinformatics Developer</p>
+                    <p>Life Sciences Student & Computational Biology Developer</p>
                 </div>
                 <div class="social-links">
-                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub">
+                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
                         <i class="fab fa-linkedin"></i>
                     </a>
                     <a href="mailto:shadkhan921z@gmail.com" class="social-link" aria-label="Email">
@@ -250,23 +366,24 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Shad Khan. All rights reserved.</p>
+                <p>&copy; 2026 Shad Khan. All rights reserved. • <a href="admin.html" style="color: var(--text-muted); text-decoration: underline;">Admin Portal</a></p>
             </div>
         </div>
     </footer>
 
-    <!-- Theme Toggle Button -->
+    <!-- Dark/Light Theme Toggle Widget -->
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button">
         <span class="sun-icon">☀️</span>
         <span class="moon-icon">🌙</span>
     </button>
 
-    <!-- Email Display -->
+    <!-- Floating Contact Link -->
     <a href="mailto:shadkhan921z@gmail.com" class="email-display" aria-label="Email">
         shadkhan921z@gmail.com
     </a>
 
-    <script src="js/blog-data.js"></script>
+    <!-- Scripts -->
+    <script src="js/portfolio-data.js"></script>
     <script src="script.js"></script>
 </body>
 

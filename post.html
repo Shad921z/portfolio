@@ -4,90 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Post - Shad Khan</title>
+    <title>Blog Post — Shad Khan</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="blog.css">
 
     <style>
         .post-header {
-            padding: 120px 0 40px;
+            padding: 120px 0 30px;
             text-align: center;
         }
-
         .post-date {
-            display: block;
-            color: var(--primary-color);
+            color: var(--accent-primary);
             font-weight: 600;
-            margin-bottom: 10px;
             font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-family: var(--font-mono);
         }
-
         .post-title {
-            font-size: 2.5rem;
-            line-height: 1.2;
-            margin-bottom: 20px;
+            font-size: 2.4rem;
+            line-height: 1.25;
+            margin: 16px auto;
             max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
         }
-
         .post-image-hero {
             width: 100%;
-            margin: 40px 0;
+            margin: 30px 0;
         }
-
         .post-image-hero img {
             width: 100%;
             height: auto;
-            border-radius: 12px;
-            max-height: 500px;
+            border-radius: var(--radius-lg);
+            max-height: 480px;
             object-fit: cover;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-md);
         }
-
         .post-body {
-            max-width: 800px;
+            max-width: 780px;
             margin: 0 auto;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             line-height: 1.8;
             color: var(--text-secondary);
         }
-
-        .post-body p {
-            margin-bottom: 25px;
-        }
-
-        .post-body h2 {
-            font-size: 1.8rem;
-            margin-top: 50px;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-        }
-
-        .post-body h3 {
-            font-size: 1.4rem;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-        }
-
-        .post-footer {
-            margin-top: 60px;
-            padding-top: 40px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
+        .post-body p { margin-bottom: 20px; }
+        .post-body h2 { font-size: 1.6rem; margin: 36px 0 16px; color: var(--text-primary); }
+        .post-body h3 { font-size: 1.3rem; margin: 28px 0 12px; color: var(--text-primary); }
     </style>
 </head>
 
@@ -96,15 +62,24 @@
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">SK</a>
+                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">
+                    SK <span class="logo-badge">BIO</span>
+                </a>
             </div>
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
                 <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
                 <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
+                <li role="none"><a href="certificates.html" class="nav-link" role="menuitem">Certificates</a></li>
                 <li role="none"><a href="blog.html" class="nav-link active" role="menuitem">Blog</a></li>
                 <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
             </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="navMenu" type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
@@ -112,7 +87,7 @@
     <main id="blog-content">
         <!-- Content will be injected here by script.js -->
         <div style="height: 50vh; display: flex; align-items: center; justify-content: center;">
-            <p>Loading...</p>
+            <p>Loading article...</p>
         </div>
     </main>
 
@@ -125,10 +100,10 @@
                     <p>Life Sciences Student & Bioinformatics Developer</p>
                 </div>
                 <div class="social-links">
-                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub">
+                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
                         <i class="fab fa-linkedin"></i>
                     </a>
                     <a href="mailto:shadkhan921z@gmail.com" class="social-link" aria-label="Email">
@@ -148,7 +123,8 @@
         <span class="moon-icon">🌙</span>
     </button>
 
-    <script src="js/blog-data.js"></script>
+    <!-- Scripts -->
+    <script src="js/portfolio-data.js"></script>
     <script src="script.js"></script>
 </body>
 

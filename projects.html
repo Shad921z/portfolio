@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Shad Khan | Bioinformatics Portfolio</title>
+    <title>Projects — Shad Khan | Bioinformatics Portfolio</title>
     <meta name="description"
         content="Explore Shad Khan's bioinformatics projects including DNA sequence analysis, ELISA data processing, and computational biology tools.">
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -24,13 +24,15 @@
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">SK</a>
+                <a href="index.html" aria-label="Homepage - Shad Khan Portfolio">
+                    SK <span class="logo-badge">BIO</span>
+                </a>
             </div>
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
                 <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
-                <li role="none"><a href="projects.html" class="nav-link active" role="menuitem"
-                        aria-current="page">Projects</a></li>
+                <li role="none"><a href="projects.html" class="nav-link active" role="menuitem" aria-current="page">Projects</a></li>
+                <li role="none"><a href="certificates.html" class="nav-link" role="menuitem">Certificates</a></li>
                 <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
                 <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
             </ul>
@@ -48,70 +50,16 @@
         <!-- Projects Hero -->
         <section class="about-hero">
             <div class="container">
-                <h1 class="section-title">My Projects</h1>
-                <p class="hero-greeting">Bioinformatics Tools & Computational Biology Solutions</p>
+                <h1 class="section-title">Projects & Applications</h1>
+                <p class="hero-greeting">Bioinformatics Tools, Machine Learning Pipelines & Laboratory Automation</p>
             </div>
         </section>
 
-        <!-- Projects Grid -->
+        <!-- Dynamic Projects Grid -->
         <section class="featured-projects">
             <div class="container">
-                <div class="featured-grid">
-                    <article class="featured-card">
-                        <div class="featured-image">
-                            <img src="img/glucose_estimator.png" alt="GLUCOSE ESTIMATOR AND ANALYZER" loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">GLUCOSE ESTIMATOR AND ANALYZER</h3>
-                            <p class="featured-description">Python-based tool for estimating and analyzing glucose
-                                levels.
-                            </p>
-                            <a href="https://github.com/Shad921z/Glucose-Estimator" class="featured-link">Learn More
-                                →</a>
-                        </div>
-                    </article>
-
-                    <article class="featured-card">
-                        <div class="featured-image">
-                            <img src="img/protein_database.png" alt="PROTEIN INFO DATABASE" loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">PROTEIN INFO DATABASE</h3>
-                            <p class="featured-description">A comprehensive database of protein information.</p>
-                            <a href="https://github.com/Shad921z/Protein-Structure-Database" class="featured-link">Learn
-                                More →</a>
-                        </div>
-                    </article>
-
-                    <article class="featured-card blurred-project">
-                        <div class="featured-image">
-                            <img src="https://picsum.photos/seed/protein/600/400.jpg" alt="Protein Structure Predictor"
-                                loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">Protein Structure Predictor</h3>
-                            <p class="featured-description">
-                                Machine learning model for predicting protein structures from amino acid sequences.
-                                Utilizes deep learning techniques for accurate predictions.
-                            </p>
-                            <div class="featured-link">View Details →</div>
-                        </div>
-                    </article>
-
-                    <article class="featured-card blurred-project">
-                        <div class="featured-image">
-                            <img src="https://picsum.photos/seed/genomics/600/400.jpg"
-                                alt="Genomic Data Analysis Platform" loading="lazy">
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">Genomic Data Analysis Platform</h3>
-                            <p class="featured-description">
-                                Comprehensive platform for analyzing genomic datasets.
-                                Includes visualization tools and statistical analysis capabilities.
-                            </p>
-                            <div class="featured-link">View Details →</div>
-                        </div>
-                    </article>
+                <div class="featured-grid" id="projects-listing-grid">
+                    <!-- Populated dynamically via script.js -->
                 </div>
             </div>
         </section>
@@ -126,19 +74,19 @@
                     <p>Life Sciences Student & Bioinformatics Developer</p>
                 </div>
                 <div class="social-links">
-                    <a href="#" class="social-link" aria-label="GitHub">
+                    <a href="https://github.com/Shad921z" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="#" class="social-link" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/shadkhan921z/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
                         <i class="fab fa-linkedin"></i>
                     </a>
-                    <a href="mailto:shad.khan@example.com" class="social-link" aria-label="Email">
+                    <a href="mailto:shadkhan921z@gmail.com" class="social-link" aria-label="Email">
                         <i class="fas fa-envelope"></i>
                     </a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Shad Khan. All rights reserved.</p>
+                <p>&copy; 2026 Shad Khan. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -150,10 +98,12 @@
     </button>
 
     <!-- Email Display -->
-    <a href="mailto:shad.khan@example.com" class="email-display" aria-label="Email">
-        shad.khan@example.com
+    <a href="mailto:shadkhan921z@gmail.com" class="email-display" aria-label="Email">
+        shadkhan921z@gmail.com
     </a>
 
+    <!-- Scripts -->
+    <script src="js/portfolio-data.js"></script>
     <script src="script.js"></script>
 </body>
 
